@@ -1,14 +1,12 @@
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
-import * as cards from './controllers/cards.controller.ts'
+import { cardsRouter } from './routes/cards.routes.ts'
 
 const app = express()
 app.use(express.json())
 
 
-app.get('/cards', cards.listCards)
-app.post('/cards', cards.createCard)
-app.delete('/cards/:id', cards.deleteCard)
+app.use('/cards', cardsRouter)
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Адрес не найден' })
