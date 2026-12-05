@@ -29,7 +29,7 @@ export default function NewCardForm() {
         disabled={create.isPending}
         onChange={(event) => setTitle(event.target.value)}
       />
-      <button className={styles.button} type="submit" disabled={create.isPending}>
+      <button className={styles.button} type="submit" disabled={!title.trim() || create.isPending}>
         Добавить
       </button>
       {create.isError && <span role="alert">Не удалось добавить карточку</span>}
