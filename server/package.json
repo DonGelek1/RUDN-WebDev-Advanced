@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch index.ts",
+    "dev": "node --env-file=.env --watch index.ts",
     "check": "tsc --noEmit",
     "db:reset": "node --env-file=.env db/reset.ts"
   },
