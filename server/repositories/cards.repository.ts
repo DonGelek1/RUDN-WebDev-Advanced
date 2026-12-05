@@ -7,8 +7,12 @@ function cardFromRow(row: CardRow): Card {
   return { id: String(row.id), title: row.title, isDone: row.is_done }
 }
 
-export async function listCards(_hideDone = false): Promise<Card[]> {
-  const result = await pool.query<CardRow>('SELECT id, title, is_done, owner_id FROM cards ORDER BY id')
+export async function listCards(hideDone = false): Promise<Card[]> {
+  const result = hideDone
+    ? await pool.query<CardRow>(
+        'SELECT id, title, is_done, owner_id FROM cards WHERE is_done = $1 ORDER BY id', [false]
+      )
+    : await pool.query<CardRow>('SELECT id, title, is_done, owner_id FROM cards ORDER BY id')
   return result.rows.map(cardFromRow)
 }
 
