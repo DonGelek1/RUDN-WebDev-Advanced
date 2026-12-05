@@ -1,52 +1,29 @@
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
-import type { Card } from './types/card.ts'
+import * as cards from './services/cards.service.ts'
 
 const app = express()
 app.use(express.json())
 
 
-const cards: Card[] = [
-  {
-    "id": "1",
-    "title": "Проверить макет доски",
-    "isDone": true
-  },
-  {
-    "id": "2",
-    "title": "Подключить сервер",
-    "isDone": false
-  },
-  {
-    "id": "3",
-    "title": "Проверить форму",
-    "isDone": false
-  }
-]
-let nextId = 4
-
-app.get('/cards', (_req, res) => {
-  res.json(cards)
+app.get('/cards', async (_req, res) => {
+  res.json(await cards.listCards())
 })
 
-app.post('/cards', (req, res) => {
+app.post('/cards', async (req, res) => {
   const title = typeof req.body?.title === 'string' ? req.body.title.trim() : ''
   if (!title) {
     res.status(400).json({ error: 'Введите название карточки' })
     return
   }
-  const card: Card = { id: String(nextId++), title, isDone: false }
-  cards.push(card)
-  res.status(201).json(card)
+  res.status(201).json(await cards.createCard(title))
 })
 
-app.delete('/cards/:id', (req, res) => {
-  const index = cards.findIndex(card => card.id === req.params.id)
-  if (index === -1) {
+app.delete('/cards/:id', async (req, res) => {
+  if (!(await cards.deleteCard(req.params.id))) {
     res.status(404).json({ error: 'Карточка не найдена' })
     return
   }
-  cards.splice(index, 1)
   res.sendStatus(204)
 })
 
