@@ -1,4 +1,4 @@
-import type { Request, Response } from "express";
+import type { CookieOptions, Request, Response } from "express";
 import * as auth from "../services/auth.service.ts";
 
 export async function register(req: Request, res: Response) {
@@ -8,4 +8,24 @@ export async function register(req: Request, res: Response) {
     return;
   }
   res.status(201).json(user);
+}
+
+const cookieOptions: CookieOptions = {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+};
+
+export async function login(req: Request, res: Response) {
+  const { email, password } = req.body ?? {};
+  const session = typeof email === "string" && typeof password === "string"
+    ? await auth.login(email, password)
+    : null;
+  if (!session) {
+    res.status(401).json({ error: "Неверная почта или пароль" });
+    return;
+  }
+  res.cookie("token", session.token, { ...cookieOptions, maxAge: 2 * 60 * 60 * 1000 });
+  res.status(200).json(session.user);
 }

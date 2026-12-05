@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser'
 import { authRouter } from './routes/auth.routes.ts'
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
@@ -7,6 +8,7 @@ const app = express()
 app.use(express.json())
 
 
+app.use(cookieParser())
 app.use('/auth', authRouter)
 app.use('/cards', cardsRouter)
 
