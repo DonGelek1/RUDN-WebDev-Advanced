@@ -10,10 +10,10 @@ export async function createCard(title: string) {
   return cards.createCard(title, CURRENT_USER_ID)
 }
 
-export async function deleteCard(id: string | number) {
-  return cards.deleteCard(Number(id))
+export async function deleteCard(id: number) {
+  return cards.deleteCard(id)
 }
 
-export async function setCardDone(id: string | number, isDone: boolean) {
-  return cards.setCardDone(Number(id), isDone)
+export async function setCardDone(id: number, isDone: boolean) {
+  return cards.setCardDone(id, isDone)
 }
