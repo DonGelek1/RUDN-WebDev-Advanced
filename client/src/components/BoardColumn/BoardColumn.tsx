@@ -16,7 +16,7 @@ export default function BoardColumn({ cards }: Props) {
       <h2 className={styles.title}>Задачи</h2>
       <div className={styles.list}>
         {visibleCards.map((card) => (
-          <BoardCard key={card.id} title={card.title} isDone={card.isDone} />
+          <BoardCard key={card.id} card={card} />
         ))}
       </div>
     </section>
