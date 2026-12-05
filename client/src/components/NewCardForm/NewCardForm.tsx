@@ -1,12 +1,10 @@
-import styles from "./NewCardForm.module.css";
+import styles from './NewCardForm.module.css'
 
-export function NewCardForm() {
+export default function NewCardForm() {
   return (
-    <div className={styles.form}>
-      <input className={styles.input} placeholder="Название карточки" />
-      <button className={styles.button} type="button">
-        Добавить
-      </button>
-    </div>
-  );
+    <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
+      <input className={styles.input} placeholder="Название карточки" aria-label="Название карточки" />
+      <button className={styles.button} type="submit">Добавить</button>
+    </form>
+  )
 }

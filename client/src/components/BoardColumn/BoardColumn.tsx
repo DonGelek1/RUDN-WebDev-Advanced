@@ -1,22 +1,14 @@
-import type { Card } from "../../types/card";
-import { BoardCard } from "../BoardCard/BoardCard";
-import styles from "./BoardColumn.module.css";
+import BoardCard from '../BoardCard/BoardCard'
+import styles from './BoardColumn.module.css'
 
-type Props = {
-  cards: Card[];
-}
-
-export function BoardColumn(props: Props) {
+export default function BoardColumn() {
   return (
     <section className={styles.column}>
-      <h2 className={styles.title}>К выполнению</h2>
-      <div className={styles.cards}>
-        {props.cards.map(card => 
-        <BoardCard 
-          title={card.title} 
-          isDone={card.isDone} 
-          />)}
+      <h2 className={styles.title}>Задачи</h2>
+      <div className={styles.list}>
+        <BoardCard title="Выбрать тему презентации" />
+        <BoardCard title="Собрать примеры для доклада" />
       </div>
     </section>
-  );
+  )
 }
