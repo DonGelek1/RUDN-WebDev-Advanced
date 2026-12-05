@@ -16,7 +16,9 @@ export default function NewCardForm() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!create.isPending) create.mutate(title)
+    const value = title.trim()
+    if (!value || create.isPending) return
+    create.mutate(value)
   }
 
   return (
