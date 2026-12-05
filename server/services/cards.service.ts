@@ -1,13 +1,11 @@
 import * as cards from '../repositories/cards.repository.ts'
 
-const CURRENT_USER_ID = 1
-
 export async function listCards(hideDone = false) {
   return cards.listCards(hideDone)
 }
 
-export async function createCard(title: string) {
-  return cards.createCard(title, CURRENT_USER_ID)
+export async function createCard(title: string, ownerId: number) {
+  return cards.createCard(title, ownerId)
 }
 
 export async function deleteCard(id: number) {

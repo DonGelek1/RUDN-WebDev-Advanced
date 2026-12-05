@@ -17,7 +17,7 @@ export async function listCards(req: Request, res: Response) {
 }
 
 export async function createCard(req: Request, res: Response) {
-  res.status(201).json(await cards.createCard(req.body.title.trim()))
+  res.status(201).json(await cards.createCard(req.body.title.trim(), res.locals.user.id))
 }
 
 export async function deleteCard(req: Request, res: Response) {
