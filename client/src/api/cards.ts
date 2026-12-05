@@ -22,3 +22,13 @@ export async function deleteCard(id: Card['id']): Promise<void> {
   const response = await fetch(`${url}/${encodeURIComponent(id)}`, { method: 'DELETE' })
   if (!response.ok) throw new Error('Не удалось удалить карточку')
 }
+
+export async function setCardDone(id: Card['id'], isDone: boolean): Promise<Card> {
+  const response = await fetch(`${url}/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ isDone }),
+  })
+  if (!response.ok) throw new Error('Не удалось изменить отметку')
+  return response.json()
+}
