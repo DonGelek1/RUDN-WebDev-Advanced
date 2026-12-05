@@ -1,8 +1,9 @@
 import { Router } from 'express'
 import * as cards from '../controllers/cards.controller.ts'
+import { validateNewCard } from '../middleware/validateNewCard.ts'
 
 export const cardsRouter = Router()
 
 cardsRouter.get('/', cards.listCards)
-cardsRouter.post('/', cards.createCard)
+cardsRouter.post('/', validateNewCard, cards.createCard)
 cardsRouter.delete('/:id', cards.deleteCard)

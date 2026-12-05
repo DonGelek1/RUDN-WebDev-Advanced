@@ -6,12 +6,7 @@ export async function listCards(_req: Request, res: Response) {
 }
 
 export async function createCard(req: Request, res: Response) {
-  const title = typeof req.body?.title === 'string' ? req.body.title.trim() : ''
-  if (!title) {
-    res.status(400).json({ error: 'Введите название карточки' })
-    return
-  }
-  res.status(201).json(await cards.createCard(title))
+  res.status(201).json(await cards.createCard(req.body.title))
 }
 
 export async function deleteCard(req: Request<{ id: string }>, res: Response) {
