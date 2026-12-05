@@ -17,3 +17,8 @@ export async function createCard(title: string): Promise<Card> {
   if (!response.ok) throw new Error('Не удалось добавить карточку')
   return response.json()
 }
+
+export async function deleteCard(id: Card['id']): Promise<void> {
+  const response = await fetch(`${url}/${encodeURIComponent(id)}`, { method: 'DELETE' })
+  if (!response.ok) throw new Error('Не удалось удалить карточку')
+}
