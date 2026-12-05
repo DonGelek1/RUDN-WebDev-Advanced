@@ -2,8 +2,8 @@ import type { Card } from '../types/card'
 
 const url = '/api/cards'
 
-export async function fetchCards(): Promise<Card[]> {
-  const response = await fetch(url)
+export async function fetchCards(hideDone = false): Promise<Card[]> {
+  const response = await fetch(hideDone ? url + '?hideDone=true' : url)
   if (!response.ok) throw new Error('Не удалось загрузить карточки')
   return response.json()
 }
