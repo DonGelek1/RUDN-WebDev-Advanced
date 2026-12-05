@@ -35,3 +35,9 @@ export async function deleteCard(id: string) {
   cards.splice(index, 1)
   return true
 }
+
+export async function setCardDone(id: string, isDone: boolean) {
+  const card = cards.find(item => item.id === id)
+  if (card) card.isDone = isDone
+  return card
+}
