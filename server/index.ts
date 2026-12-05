@@ -1,15 +1,10 @@
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
+import type { Card } from './types/card.ts'
 
 const app = express()
 app.use(express.json())
 
-
-type Card = {
-  id: string
-  title: string
-  isDone: boolean
-}
 
 const cards: Card[] = [
   {
