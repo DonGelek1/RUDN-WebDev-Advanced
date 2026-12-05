@@ -16,3 +16,12 @@ export async function deleteCard(req: Request<{ id: string }>, res: Response) {
   }
   res.sendStatus(204)
 }
+
+export async function setCardDone(req: Request<{ id: string }>, res: Response) {
+  const card = await cards.setCardDone(req.params.id, req.body.isDone)
+  if (!card) {
+    res.status(404).json({ error: 'Карточка не найдена' })
+    return
+  }
+  res.json(card)
+}
