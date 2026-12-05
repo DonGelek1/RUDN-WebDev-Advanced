@@ -20,17 +20,20 @@ export async function createCard(req: Request, res: Response) {
   res.status(201).json(await cards.createCard(req.body.title.trim(), res.locals.user.id))
 }
 
+function cardError(reason: 'missing' | 'forbidden', res: Response) {
+  if (reason === 'missing') res.status(404).json({ error: 'Карточка не найдена' })
+  else res.status(403).json({ error: 'Это чужая карточка' })
+}
+
 export async function deleteCard(req: Request, res: Response) {
   const id = parseId(req.params.id)
   if (id === undefined) {
     res.status(400).json({ error: 'Некорректный номер карточки' })
     return
   }
-  if (!await cards.deleteCard(id)) {
-    res.status(404).json({ error: 'Карточка не найдена' })
-    return
-  }
-  res.sendStatus(204)
+  const result = await cards.deleteCard(id, res.locals.user)
+  if (result === 'deleted') res.sendStatus(204)
+  else cardError(result, res)
 }
 
 export async function setCardDone(req: Request, res: Response) {
@@ -39,10 +42,7 @@ export async function setCardDone(req: Request, res: Response) {
     res.status(400).json({ error: 'Некорректный номер карточки' })
     return
   }
-  const card = await cards.setCardDone(id, req.body.isDone)
-  if (!card) {
-    res.status(404).json({ error: 'Карточка не найдена' })
-    return
-  }
-  res.json(card)
+  const result = await cards.setCardDone(id, req.body.isDone, res.locals.user)
+  if (typeof result === 'string') cardError(result, res)
+  else res.json(result)
 }

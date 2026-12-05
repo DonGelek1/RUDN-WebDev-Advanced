@@ -24,15 +24,20 @@ export async function createCard(title: string, ownerId: number): Promise<Card> 
   return cardFromRow(result.rows[0])
 }
 
-export async function deleteCard(id: number): Promise<boolean> {
-  const result = await pool.query('DELETE FROM cards WHERE id = $1', [id])
+export async function findOwner(id: number): Promise<number | null> {
+  const result = await pool.query<{ owner_id: number }>('SELECT owner_id FROM cards WHERE id = $1', [id])
+  return result.rows[0]?.owner_id ?? null
+}
+
+export async function deleteCard(id: number, ownerId: number): Promise<boolean> {
+  const result = await pool.query('DELETE FROM cards WHERE id = $1 AND owner_id = $2', [id, ownerId])
   return result.rowCount === 1
 }
 
-export async function setCardDone(id: number, isDone: boolean): Promise<Card | undefined> {
+export async function setCardDone(id: number, isDone: boolean, ownerId: number): Promise<Card | undefined> {
   const result = await pool.query<CardRow>(
-    'UPDATE cards SET is_done = $2 WHERE id = $1 RETURNING id, title, is_done, owner_id',
-    [id, isDone]
+    'UPDATE cards SET is_done = $2 WHERE id = $1 AND owner_id = $3 RETURNING id, title, is_done, owner_id',
+    [id, isDone, ownerId]
   )
   if (result.rows[0]) return cardFromRow(result.rows[0])
 }
