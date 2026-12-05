@@ -7,8 +7,13 @@ function parseId(value: unknown): number | undefined {
   if (Number.isSafeInteger(id) && id <= 2147483647) return id
 }
 
-export async function listCards(_req: Request, res: Response) {
-  res.json(await cards.listCards())
+export async function listCards(req: Request, res: Response) {
+  const value = req.query.hideDone
+  if (value !== undefined && value !== 'true' && value !== 'false') {
+    res.status(400).json({ error: 'hideDone должен быть true или false' })
+    return
+  }
+  res.json(await cards.listCards(value === 'true'))
 }
 
 export async function createCard(req: Request, res: Response) {

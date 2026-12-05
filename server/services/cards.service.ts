@@ -2,8 +2,8 @@ import * as cards from '../repositories/cards.repository.ts'
 
 const CURRENT_USER_ID = 1
 
-export async function listCards() {
-  return cards.listCards()
+export async function listCards(hideDone = false) {
+  return cards.listCards(hideDone)
 }
 
 export async function createCard(title: string) {
