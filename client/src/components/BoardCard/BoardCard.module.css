@@ -1,6 +1,19 @@
 .card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   padding: 12px 14px;
   border: 1px solid #dcd9df;
   border-radius: 8px;
   background: #fff;
+}
+
+.card:has(.done) {
+  opacity: 0.6;
+}
+
+.done {
+  text-decoration: line-through;
 }
