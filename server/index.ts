@@ -1,6 +1,7 @@
 import express from 'express'
 
 const app = express()
+app.use(express.json())
 
 
 type Card = {
@@ -26,9 +27,17 @@ const cards: Card[] = [
     "isDone": false
   }
 ]
+let nextId = 4
 
 app.get('/cards', (_req, res) => {
   res.json(cards)
+})
+
+app.post('/cards', (req, res) => {
+  const title = req.body.title
+  const card: Card = { id: String(nextId++), title, isDone: false }
+  cards.push(card)
+  res.status(201).json(card)
 })
 
 app.listen(3001, () => {
