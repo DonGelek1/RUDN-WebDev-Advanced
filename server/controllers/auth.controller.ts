@@ -29,3 +29,8 @@ export async function login(req: Request, res: Response) {
   res.cookie("token", session.token, { ...cookieOptions, maxAge: 2 * 60 * 60 * 1000 });
   res.status(200).json(session.user);
 }
+
+export function logout(_req: Request, res: Response) {
+  res.clearCookie("token", cookieOptions);
+  res.sendStatus(204);
+}
