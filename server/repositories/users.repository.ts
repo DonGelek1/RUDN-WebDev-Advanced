@@ -15,3 +15,11 @@ export async function createUser(email: string, passwordHash: string): Promise<U
     throw error;
   }
 }
+
+export async function findByEmailWithHash(email: string) {
+  const result = await pool.query<User & { password_hash: string }>(
+    "SELECT id, email, role, password_hash FROM users WHERE email = $1",
+    [email],
+  );
+  return result.rows[0] ?? null;
+}
