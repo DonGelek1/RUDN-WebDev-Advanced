@@ -1,3 +1,4 @@
+import { authRouter } from './routes/auth.routes.ts'
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
 import { cardsRouter } from './routes/cards.routes.ts'
@@ -6,6 +7,7 @@ const app = express()
 app.use(express.json())
 
 
+app.use('/auth', authRouter)
 app.use('/cards', cardsRouter)
 
 app.use((_req, res) => {
