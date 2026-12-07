@@ -1,42 +1,25 @@
-import { BoardHeader } from "./components/BoardHeader/BoardHeader";
-import { BoardColumn } from "./components/BoardColumn/BoardColumn";
-import { NewCardForm } from "./components/NewCardForm/NewCardForm";
-import styles from "./App.module.css";
-import type { Card } from "./types/card";
+import { useQuery } from '@tanstack/react-query'
+import { useBoardFiltersStore } from './store/boardFilters'
+import { fetchCards } from './api/cards'
+import BoardHeader from './components/BoardHeader/BoardHeader'
+import BoardColumn from './components/BoardColumn/BoardColumn'
+import NewCardForm from './components/NewCardForm/NewCardForm'
+import styles from './App.module.css'
 
-const cards: Card[] = [{
-  id: '1', 
-  title: 'Первая карточка', 
-  isDone: false
-},
-{
-  id: '2', 
-  title: 'Вторая карточка', 
-  isDone: false
-},
-{
-  id: '3', 
-  title: 'Третья карточка', 
-  isDone: false
-},
-{
-  id: '4', 
-  title: 'Четвертая карточка', 
-  isDone: true
-}];
+export default function App() {
+  const hideDone = useBoardFiltersStore((state) => state.hideDone)
+  const { data: cards = [], isLoading, isError } = useQuery({
+    queryKey: ['cards', hideDone],
+    queryFn: () => fetchCards(hideDone),
+  })
 
-function App() {
   return (
-    <div className={styles.app}>
+    <main className={styles.board}>
       <BoardHeader />
-      <main className={styles.board}>
-        <NewCardForm />
-        <div className={styles.columns}>
-          <BoardColumn cards={cards} />
-        </div>
-      </main>
-    </div>
-  );
+      <NewCardForm />
+      {isLoading && <p>Загрузка…</p>}
+      {isError && <p role="alert">Не удалось загрузить карточки</p>}
+      {!isLoading && !isError && <BoardColumn cards={cards} />}
+    </main>
+  )
 }
-
-export default App;

@@ -1,49 +1,19 @@
-import type { Card } from "../types/card.ts";
+import * as cards from '../repositories/cards.repository.ts'
 
-let cards: Card[] = [
-    {
-        id: '1',
-        title: 'Card 1',
-        isDone: false,
-        isUrgent: false
-    },
-    {
-        id: '2',
-        title: 'Card 2',
-        isDone: false,
-        isUrgent: false
-    },
-    {
-        id: '3',
-        title: 'Card 3',
-        isDone: false,
-        isUrgent: false
-    },
-];
+const CURRENT_USER_ID = 1
 
-export function getAllCards() {
-    return cards;
+export async function listCards(hideDone = false) {
+  return cards.listCards(hideDone)
 }
 
-export function createCard(title: string) {
-    const newCard: Card = {
-        id: "2",
-        title: title,
-        isDone: false,
-        isUrgent: false
-    };
-
-    cards.push(newCard);
-
-    return newCard;
+export async function createCard(title: string) {
+  return cards.createCard(title, CURRENT_USER_ID)
 }
 
-export function deleteCard(id: string) {
-    const newCards = cards.filter(
-        card => card.id !== id
-    );
+export async function deleteCard(id: number) {
+  return cards.deleteCard(id)
+}
 
-    cards = newCards;
-
-    return newCards.length !== cards.length;
+export async function setCardDone(id: number, isDone: boolean) {
+  return cards.setCardDone(id, isDone)
 }
