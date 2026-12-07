@@ -1,22 +1,16 @@
 .column {
-  background: var(--column-bg);
+  padding: 20px;
   border-radius: 12px;
-  padding: 16px;
-  width: 320px;
-  flex-shrink: 0;
+  background: #ede8ec;
 }
 
 .title {
   margin: 0 0 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
+  color: #513d4e;
+  font-size: 18px;
 }
 
-.cards {
-  display: flex;
-  flex-direction: column;
+.list {
+  display: grid;
   gap: 8px;
 }
