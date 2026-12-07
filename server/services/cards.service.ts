@@ -1,49 +1,43 @@
-import type { Card } from "../types/card.ts";
+import type { Card } from '../types/card.ts'
 
-let cards: Card[] = [
-    {
-        id: '1',
-        title: 'Card 1',
-        isDone: false,
-        isUrgent: false
-    },
-    {
-        id: '2',
-        title: 'Card 2',
-        isDone: false,
-        isUrgent: false
-    },
-    {
-        id: '3',
-        title: 'Card 3',
-        isDone: false,
-        isUrgent: false
-    },
-];
+const cards: Card[] = [
+  {
+    "id": "1",
+    "title": "Проверить макет доски",
+    "isDone": true
+  },
+  {
+    "id": "2",
+    "title": "Подключить сервер",
+    "isDone": false
+  },
+  {
+    "id": "3",
+    "title": "Проверить форму",
+    "isDone": false
+  }
+]
+let nextId = 4
 
-export function getAllCards() {
-    return cards;
+export async function listCards() {
+  return cards
 }
 
-export function createCard(title: string) {
-    const newCard: Card = {
-        id: "2",
-        title: title,
-        isDone: false,
-        isUrgent: false
-    };
-
-    cards.push(newCard);
-
-    return newCard;
+export async function createCard(title: string) {
+  const card: Card = { id: String(nextId++), title, isDone: false }
+  cards.push(card)
+  return card
 }
 
-export function deleteCard(id: string) {
-    const newCards = cards.filter(
-        card => card.id !== id
-    );
+export async function deleteCard(id: string) {
+  const index = cards.findIndex(card => card.id === id)
+  if (index === -1) return false
+  cards.splice(index, 1)
+  return true
+}
 
-    cards = newCards;
-
-    return newCards.length !== cards.length;
+export async function setCardDone(id: string, isDone: boolean) {
+  const card = cards.find(item => item.id === id)
+  if (card) card.isDone = isDone
+  return card
 }
