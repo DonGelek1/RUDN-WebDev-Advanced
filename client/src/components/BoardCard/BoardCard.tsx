@@ -1,16 +1,14 @@
-import styles from "./BoardCard.module.css";
+import styles from './BoardCard.module.css'
 
-type BoardCardProps = {
-  title: string;
-  isDone: boolean;
-};
+type Props = {
+  title: string
+  isDone: boolean
+}
 
-export function BoardCard({ title, isDone }: BoardCardProps) {
-  return <div 
-  className={isDone ? 
-    styles.isDone : 
-    styles.card
-  }>
-    {title}
-  </div>;
+export default function BoardCard({ title, isDone }: Props) {
+  return (
+    <article className={styles.card}>
+      <span className={isDone ? styles.done : undefined}>{title}</span>
+    </article>
+  )
 }
